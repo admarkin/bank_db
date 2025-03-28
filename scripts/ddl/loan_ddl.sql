@@ -1,7 +1,5 @@
-CREATE TYPE loan_status AS ENUM ('active', 'closed', 'defaulted');
-
 CREATE TABLE IF NOT EXISTS bank.loan (
-    loan_id BIGINT PRIMARY KEY,
+    loan_id BIGSERIAL PRIMARY KEY,
     client_id BIGINT NOT NULL,
     loan_type VARCHAR(50) NOT NULL,
     issue_date DATE NOT NULL,

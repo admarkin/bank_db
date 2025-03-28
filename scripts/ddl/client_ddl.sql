@@ -1,7 +1,5 @@
-CREATE TYPE client_type_enum AS ENUM ('individual', 'business');
-
 CREATE TABLE IF NOT EXISTS bank.client (
-    client_id BIGINT PRIMARY KEY,
+    client_id BIGSERIAL PRIMARY KEY,
     client_type client_type_enum NOT NULL,
     first_name VARCHAR(100) NOT NULL,
     surname VARCHAR(100) NOT NULL,

@@ -1,5 +1,5 @@
 CREATE TABLE IF NOT EXISTS bank.account (
-    account_id BIGINT PRIMARY KEY,
+    account_id BIGSERIAL PRIMARY KEY,
     client_id BIGINT NOT NULL,
     open_date DATE NOT NULL,
     balance DECIMAL(15,2) NOT NULL,

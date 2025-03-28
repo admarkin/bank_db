@@ -1,8 +1,5 @@
-CREATE TYPE transaction_status AS ENUM ('pending', 'completed', 'failed');
-CREATE TYPE transaction_type AS ENUM ('deposit', 'withdrawal', 'transfer', 'payment');
-
 CREATE TABLE IF NOT EXISTS bank.transaction (
-    transaction_id BIGINT PRIMARY KEY,
+    transaction_id BIGSERIAL PRIMARY KEY,
     account_id BIGINT NOT NULL,
     transaction_type transaction_type NOT NULL,
     amount DECIMAL(15,2) NOT NULL,

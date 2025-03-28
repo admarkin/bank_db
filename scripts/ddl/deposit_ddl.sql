@@ -1,8 +1,5 @@
-CREATE TYPE deposit_status AS ENUM ('active', 'closed');
-CREATE TYPE currency_enum AS ENUM ('USD', 'EUR', 'RUB');
-
 CREATE TABLE IF NOT EXISTS bank.deposit (
-    deposit_id BIGINT PRIMARY KEY,
+    deposit_id BIGSERIAL PRIMARY KEY,
     client_id BIGINT NOT NULL,
     deposit_type VARCHAR(50) NOT NULL,
     start_date DATE NOT NULL,

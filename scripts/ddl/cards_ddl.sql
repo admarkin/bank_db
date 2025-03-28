@@ -1,8 +1,5 @@
-CREATE TYPE card_status AS ENUM ('active', 'blocked', 'expired');
-CREATE TYPE card_type AS ENUM ('debit', 'credit');
-
 CREATE TABLE IF NOT EXISTS bank.card (
-    card_id BIGINT PRIMARY KEY,
+    card_id BIGSERIAL PRIMARY KEY,
     account_id BIGINT NOT NULL,
     card_number VARCHAR(20) NOT NULL,
     expiry_date DATE NOT NULL,
