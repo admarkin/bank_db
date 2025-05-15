@@ -38,7 +38,7 @@ def main():
     # Сборка PDF
     with PdfPages("analysis_report.pdf") as pdf:
 
-        # График 2: суточное количество транзакций
+        # График: суточное количество транзакций
         fig, ax = plt.subplots(figsize=(8, 3.5))
         ax.plot(daily_counts['day'], daily_counts['tx_count'])
         ax.set_title("Суточное количество транзакций")
@@ -48,7 +48,7 @@ def main():
         plt.tight_layout()
         pdf.savefig(fig); plt.close(fig)
 
-        # График 3: суточная сумма
+        # График: суточная сумма
         fig, ax = plt.subplots(figsize=(8, 3.5))
         ax.plot(daily_sum['day'], daily_sum['amount'])
         ax.set_title("Суточная сумма транзакций")
@@ -58,7 +58,7 @@ def main():
         plt.tight_layout()
         pdf.savefig(fig); plt.close(fig)
 
-        # График 4: средняя сумма по месяцам
+        # График: средняя сумма по месяцам
         fig, ax = plt.subplots(figsize=(6, 4))
         ax.plot(monthly_avg['month'], monthly_avg['amount'], marker='o')
         ax.set_title("Средняя сумма транзакций по месяцам")
@@ -68,7 +68,7 @@ def main():
         plt.tight_layout()
         pdf.savefig(fig); plt.close(fig)
 
-        # График 5: частота типов
+        # График: частота типов
         fig, ax = plt.subplots(figsize=(6, 4))
         ax.bar(type_counts['transaction_type'], type_counts['count'])
         ax.set_title("Количество транзакций по типам")
@@ -78,7 +78,7 @@ def main():
         plt.tight_layout()
         pdf.savefig(fig); plt.close(fig)
 
-        # График 1: логарифм суммы
+        # График: логарифм суммы
         fig, ax = plt.subplots(figsize=(6, 4))
         df['log_amt'].hist(bins=50, density=True, alpha=0.6, ax=ax)
         df['log_amt'].plot(kind='kde', ax=ax)
