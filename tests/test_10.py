@@ -6,7 +6,6 @@ def test_req_10_clients_with_any_balance_below_avg(db):
     """
     cur = db
 
-    # 1) Вставляем «dummy»-клиента с большим балансом, чтобы средний был выше low_val
     cur.execute("""
         INSERT INTO bank.client (client_type, first_name, surname, registration_date)
         VALUES ('individual','Dummy','High',CURRENT_DATE)
@@ -18,7 +17,7 @@ def test_req_10_clients_with_any_balance_below_avg(db):
         VALUES (%s, CURRENT_DATE, 1000, 'checking', 'USD', 'active')
     """, (dummy_id,))
 
-    # 2) Создаём тестового клиента с низким балансом
+    # Создаём тестового клиента с низким балансом
     cur.execute("""
         INSERT INTO bank.client (client_type, first_name, surname, registration_date)
         VALUES ('individual','L10','L10',CURRENT_DATE)
@@ -31,7 +30,7 @@ def test_req_10_clients_with_any_balance_below_avg(db):
         VALUES (%s, CURRENT_DATE, %s, 'savings', 'EUR', 'active')
     """, (cid, low_val))
 
-    # 3) Выполняем запрос из файла
+    # Выполняем запрос из файла
     sql = load_sql('req_10.sql')
     cur.execute(sql)
     rows = cur.fetchall()
