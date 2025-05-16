@@ -1,5 +1,6 @@
 INSERT INTO bank.employee (first_name, surname, passport_number, position, branch, phone_number, email)
 VALUES
+('Mikhail',      'Vickentiev',    '5615 502271', 'big boss',    'Moscow',      '+7 927 324-23-32', 'bd.fun@bank.ru'),
 ('Маркин',      'Александр',    '4511 123456', 'big boss',    'Moscow',      '+7 495 111-22-33', 'anna.ivanova@bank.ru'),
 ('Timur',    'Gattarov',     '4511 223344', 'operator',   'Moscow',      '+7 495 111-22-34', 'dmitry.petrov@bank.ru'),
 ('Pavel',      'Zverev',   '4511 334455', 'consultant', 'Moscow',      '+7 495 111-22-35', 'olga.smirnova@bank.ru'),
